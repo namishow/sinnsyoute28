@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：室町文化・戦国期の文化</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 45%, #065f46 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-torii-gate"></i> 高校日本史探究 プリントNo.28 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>室町文化・戦国期の文化 マスタークイズ</span>
+        </h1>
+        <p class="text-emerald-100 text-xs md:text-sm mt-1">室町時代の宗教（五山十刹・林下・蓮如・日親・唯一神道）〜南北朝・北山・東山・戦国期の文化まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-yin-yang"></i><i class="fa-solid fa-mug-hot"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">室町文化・戦国期の文化 全20問クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.28の全範囲を網羅した4択小テストです。<br>
+                五山・十刹の制（僧録司）・林下・蓮如（御文）・日親・吉田兼倶の唯一神道から、南北朝文化（神皇正統記・太平記・梅松論・難太平記・菟玖波集）・北山文化（金閣・瓢鮎図・観阿弥と世阿弥）・東山文化（銀閣・東求堂同仁斎・雪舟・狩野派・土佐派・連歌・御伽草子・茶道・立花）・戦国期の地方文化（大内版・薩南学派・海南学派・足利学校）まで徹底出題！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント28要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-800 to-emerald-700 hover:from-indigo-700 hover:to-emerald-600 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-emerald-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-800 tracking-wider uppercase">室町文化・戦国期の文化 (No.28)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-800 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-800">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-900">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント28要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-emerald-100/80 text-xs">
+        高校日本史探究 授業プリントNo.28「室町文化・戦国期の文化」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-indigo-700"></i> 室町文化・戦国期の文化（No.28）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント28の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">🛕 1. 室町時代の宗教</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>臨済宗</b>：足利義満の時代に<b>五山・十刹の制</b>（京都五山：別格南禅寺、①天龍寺・②相国寺・③建仁寺・④東福寺・⑤万寿寺／鎌倉五山：①建長寺・②円覚寺・③寿福寺・④浄智寺・⑤浄妙寺）が整備。<b>僧録司</b>（初代：<b>春屋妙葩</b>、相国寺鹿苑院塔主）と五山官銭管理の<b>蔭涼軒主</b>。五山文学（<b>義堂周信・絶海中津</b>）。在野の<b>林下</b>（大徳寺の<b>一休宗純</b>・妙心寺）。</li>
+                        <li><b>浄土真宗・日蓮宗・時宗・神道</b>：本願寺8世<b>蓮如</b>（吉崎道場・<b>御文</b>・講の組織）。日蓮宗の<b>日親</b>（『立正治国論』・なべかぶり日親）と京都町衆。時宗の<b>同朋衆</b>（阿弥文化）。<b>吉田兼倶</b>の<b>唯一神道（吉田神道）</b>（反本地垂迹説・神本仏迹説）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                    <span class="font-bold text-emerald-900 block mb-1">🏯 2. 南北朝・北山・東山文化の展開</span>
+                    <ul class="list-disc list-inside space-y-1 text-emerald-950">
+                        <li><b>南北朝文化</b>：『<b>神皇正統記</b>』『<b>職原抄</b>』（北畠親房・常陸小田城）、『<b>増鏡</b>』、『<b>太平記</b>』、『<b>梅松論</b>』（足利尊氏中心）、『<b>難太平記</b>』（今川了俊）、『<b>建武年中行事</b>』（後醍醐天皇）、『<b>菟玖波集</b>』『<b>応安新式</b>』（二条良基）。</li>
+                        <li><b>北山文化（義満）</b>：<b>鹿苑寺金閣</b>（寝殿造＋禅宗様）、水墨画（明兆・<b>如拙</b>『瓢鮎図』・<b>周文</b>『寒山拾得図』）、猿楽能の大成（<b>観阿弥・世阿弥</b>『風姿花伝』『花鏡』・元能『申楽談儀』）と狂言。</li>
+                        <li><b>東山文化（義政）</b>：<b>慈照寺銀閣</b>（書院造＋禅宗様）・<b>東求堂同仁斎</b>・<b>枯山水</b>（竜安寺・大徳寺大仙院）、<b>雪舟</b>（『四季山水図巻』『天橋立図』）・<b>狩野派</b>（正信・元信『大仙院花鳥図』）・<b>土佐派</b>（光信）・後藤祐乗。連歌（<b>宗祇</b>『新撰菟玖波集』『水無瀬三吟百韻』）、俳諧連歌（<b>山崎宗鑑</b>『犬筑波集』）、<b>御伽草子</b>、小歌（『<b>閑吟集</b>』）、茶道（<b>村田珠光→武野紹鷗→千利休</b>）、立花（<b>池坊専慶</b>）、一条兼良（『公事根源』『樵談治要』『花鳥余情』）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">📚 3. 戦国期の地方文化・教育と出版</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>大内氏（周防山口「西の京」）</b>：雪舟・宗祇を招聘、大内義弘らによる<b>大内版</b>の出版。</li>
+                        <li><b>儒学の地方普及</b>：<b>桂庵玄樹</b>（肥後菊池氏→薩摩島津氏に招かれ<b>薩南学派</b>を開く）、<b>南村梅軒</b>（土佐吉良氏に招かれ<b>海南学派</b>を開く）。</li>
+                        <li><b>教育・出版</b>：関東管領・<b>上杉憲実</b>が下野国の<b>足利学校</b>を再興（1439）。初等教育の往来物『<b>庭訓往来</b>』、饅頭屋宗二による国語辞典『<b>節用集</b>』の刊行。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-indigo-800';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.28)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 臨済宗の統制と五山・十刹・林下 (No.28)",
+                question: "室町幕府による臨済宗の統制と禅宗諸派に関する説明として、誤っているものはどれか？",
+                correctAnswer: "権力者の保護を受けた五山派（叢林）の代表的な寺院として、大徳寺（一休宗純）や妙心寺があげられる。",
+                dummyAnswers: [
+                    "足利義満の時代に五山・十刹の制が整えられ、京都五山では別格の南禅寺の下に天龍寺・相国寺・建仁寺・東福寺・万寿寺が置かれた。",
+                    "禅宗寺院の人事・寺領・訴訟を統括する僧録（鹿苑僧録）の初代には春屋妙葩が任じられ、五山官銭などの財政は鹿苑院の子院の蔭涼軒主が担当した。",
+                    "幕府の保護を受けた五山派（叢林）に対し、在野の寺院として民間布教に努めた臨済宗の大徳寺・妙心寺や曹洞宗の永平寺・総持寺などは「林下（りんか）」と呼ばれた。"
+                ],
+                explanation: "大徳寺（一休宗純）や妙心寺は幕府の官寺である五山派（叢林）には入らず、在野で民間布教や町衆・戦国大名との結びつきを深めた「林下（りんか）」の代表寺院です。"
+            },
+            {
+                category: "2. 浄土真宗・日蓮宗・時宗・唯一神道 (No.28)",
+                question: "室町時代の仏教諸派および神道に関する説明として、誤っているものはどれか？",
+                correctAnswer: "吉田兼倶は本地垂迹説を徹底し、神々はすべて仏や菩薩が仮に姿を現したもの（垂迹神）であると説いた。",
+                dummyAnswers: [
+                    "浄土真宗（本願寺派）の8世法主・蓮如は越前の吉崎道場などを拠点に北陸・東海・近畿の農村に布教し、平易な仮名交じり文の『御文（御文章）』や講の組織を通じて教団を急成長させた。",
+                    "15世紀中期に活躍した日蓮宗の僧・日親は、『立正治国論』を著して将軍足利義教を諫め、過酷な拷問に耐えたことから「なべかぶり日親」と呼ばれた。",
+                    "時宗の僧侶は芸能・文芸活動にも進出し、将軍の側近として芸術・芸能の鑑定や管理にあたった同朋衆（阿弥号を名乗る人々）を輩出した。"
+                ],
+                explanation: "吉田兼倶（よしだかねとも）が大成した「唯一神道（吉田神道）」は、従来の本地垂迹説に反対する「反本地垂迹説（神本仏迹説）」をとり、神道を中心に儒教・仏教を統合しようとしました。"
+            },
+            {
+                category: "3. 室町文化の時期区分と特徴 (No.28)",
+                question: "室町時代の文化の時期区分と特徴に関する説明として、誤っているものはどれか？",
+                correctAnswer: "北山文化（義満時代）は「簡素・幽玄」を基調とし、東山文化（義政時代）は公家文化と武家文化が融合した「華麗・豪華」な特色をもつ。",
+                dummyAnswers: [
+                    "南北朝文化（14世紀前半）は、動乱の世相を反映した歴史書・史論書や軍記物語に代表される。",
+                    "北山文化（3代将軍足利義満の時代）は、北山山荘（鹿苑寺金閣）に象徴されるように、公家文化と武家文化・禅宗文化が融合した華麗な文化である。",
+                    "東山文化（8代将軍足利義政の時代）は、東山山荘（慈照寺銀閣）に象徴されるように、禅宗の精神を深く反映した簡素・幽玄（わび・さび）の美意識を特徴とする。"
+                ],
+                explanation: "北山文化と東山文化の特徴が逆です！義満時代の「北山文化」は華麗で公武融合的な性格が強く、義政時代の「東山文化」は簡素・幽玄・わび・さびを基調としました。"
+            },
+            {
+                category: "4. 五山文学と南北朝期の歴史書・史論書 (No.28)",
+                question: "南北朝期〜室町期の学問・歴史書・史論書に関する説明として、誤っているものはどれか？",
+                correctAnswer: "『梅松論（ばいしょうろん）』は南朝側の立場から書かれた史論書で、後醍醐天皇の天皇親政の正統性を主張している。",
+                dummyAnswers: [
+                    "五山文学は京都・鎌倉の五山の禅僧による漢詩文の創作・鑑賞であり、義堂周信や絶海中津が代表的人物として知られ、宋学（朱子学）の受容や五山版の出版も進んだ。",
+                    "北畠親房は常陸の小田城で『神皇正統記』を著して南朝正統論を説いたほか、律令官職制度を解説した有職故実書『職原抄』も執筆した。",
+                    "今川貞世（了俊）は軍記物語『太平記』の誤りを補い自家の歴史を記した『難太平記』を著し、後醍醐天皇は和文の有職故実書『建武年中行事』をまとめた。"
+                ],
+                explanation: "『梅松論（ばいしょうろん）』は作者未詳ですが、北朝・武家側の立場から承久の乱〜室町幕府成立期を描き、足利尊氏の功績を称えた歴史物語です。南朝正統論を説いたのは北畠親房の『神皇正統記』です。"
+            },
+            {
+                category: "5. 北山文化・東山文化の建築 (No.28)",
+                question: "北山文化および東山文化の建築に関する説明として、誤っているものはどれか？",
+                correctAnswer: "慈照寺銀閣は3層の楼閣建築で、初層に禅宗様、中層に書院造、上層に寝殿造を取り入れている。",
+                dummyAnswers: [
+                    "鹿苑寺金閣は足利義満の北山殿の舎利殿で、伝統的な寝殿造風（初層・二層）と禅宗様（三層）を調和させた三層の建築である。",
+                    "慈照寺銀閣は足利義政の東山山荘の観音殿で、初層は住宅風の書院造、上層は禅宗様の二層建築である。",
+                    "東山山荘の持仏堂である慈照寺東求堂同仁斎は、義政の書斎として使われ、床の間・違い棚・付書院・明障子などを備えた書院造の源流となった。"
+                ],
+                explanation: "慈照寺銀閣は「二層」の観音殿で、初層が書院造（住宅風）、上層が禅宗様です。三層建築（寝殿造＋禅宗様）は鹿苑寺金閣の特徴です。"
+            },
+            {
+                category: "6. 室町時代の庭園（枯山水） (No.28)",
+                question: "東山文化の時代に禅宗寺院などで発達した、水を使わず石と白砂の配置によって山水の景観を表現する庭園様式およびその代表例として、正しいものはどれか？",
+                correctAnswer: "枯山水 ― 竜安寺石庭・大徳寺大仙院庭園",
+                dummyAnswers: [
+                    "浄土式庭園 ― 竜安寺石庭・大徳寺大仙院庭園",
+                    "枯山水 ― 平等院鳳凰堂庭園・毛越寺庭園",
+                    "回遊式築山泉水庭園 ― 鹿苑寺金閣庭園・慈照寺銀閣庭園のみ"
+                ],
+                explanation: "水を用いずに白砂（砂紋）と石組みで渓流や大海・島々を象徴的に表現する庭園様式を「枯山水（かれさんすい）」といい、京都の竜安寺石庭や大徳寺大仙院庭園が代表作です。"
+            },
+            {
+                category: "7. 室町時代の水墨画の発展 (No.28)",
+                question: "室町時代の水墨画に関する説明として、誤っているものはどれか？",
+                correctAnswer: "如拙は東山文化を代表する画僧で、応仁の乱後に明へ渡り、帰国後に『四季山水図巻』や『天橋立図』を描いた。",
+                dummyAnswers: [
+                    "北山文化の初期水墨画では、東福寺の画僧・明兆（兆殿司）や、足利義持の命で公案を絵画化した『瓢鮎図（ひょうねんず）』（妙心寺退蔵院蔵）を描いた如拙が活躍した。",
+                    "周文は如拙に学んだ相国寺の画僧で、詩画軸の様式を確立し、『寒山拾得図』などの作品が伝えられる。",
+                    "周文の弟子である雪舟は、明に渡って本場の山水画を学び、禅画の制約を超えた日本的水墨画を完成させ、『四季山水図巻』や『天橋立図』を残した。"
+                ],
+                explanation: "明（中国）へ渡り『四季山水図巻（山水長巻）』や『天橋立図』を描いたのは東山文化の画僧「雪舟」です。如拙は北山文化期に活躍した相国寺の画僧で、『瓢鮎図』の作者です。"
+            },
+            {
+                category: "8. 狩野派・土佐派と工芸 (No.28)",
+                question: "室町時代の絵画の流派および工芸に関する説明として、誤っているものはどれか？",
+                correctAnswer: "土佐派は宋・元の水墨画をそのまま模倣する流派であり、土佐光信が水墨画を大成した。",
+                dummyAnswers: [
+                    "狩野派は水墨画の骨格に伝統的な大和絵の鮮やかな色彩や技法を融合させた流派で、室町幕府の御用絵師となった狩野正信が祖となり、子の狩野元信（『大仙院花鳥図』など）が大成した。",
+                    "土佐派は宮廷の絵所預を務めた大和絵の伝統を受け継ぐ流派で、土佐光信が活躍した。",
+                    "工芸の分野では、足利義政に仕えた金工の後藤祐乗（ごとうゆうじょう）が刀剣の装身具（彫金）などで優れた技術を示した。"
+                ],
+                explanation: "土佐派は伝統的な「大和絵」を再興・継承した流派で、土佐光信が代表です。一方、水墨画に大和絵の装飾的技法を取り入れて近世画壇の主流となったのが狩野派（正信・元信）です。"
+            },
+            {
+                category: "9. 連歌と俳諧連歌の発展 (No.28)",
+                question: "室町時代に大流行した「連歌」および「俳諧連歌」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "山崎宗鑑は正風連歌を完成させて『新撰菟玖波集』を編み、宗祇は滑稽味のある俳諧連歌集『犬筑波集』を編んだ。",
+                dummyAnswers: [
+                    "南北朝期に二条良基が連歌集『菟玖波集』と規則書『応安新式』を著して連歌の地位を確立した。",
+                    "東山文化の時期に連歌師の宗祇（そうぎ）が幽玄・有心の「正風連歌」を大成し、準勅撰の『新撰菟玖波集』や、肖柏・宗長とともに詠んだ『水無瀬三吟百韻』を残した。",
+                    "戦国期には宗祇の連歌の形式性を破り、卑俗・滑稽な表現を盛り込んだ「俳諧連歌」が起こり、山崎宗鑑が『犬筑波集』を編纂した。"
+                ],
+                explanation: "宗祇と山崎宗鑑が逆です！正風連歌を完成させて『新撰菟玖波集』『水無瀬三吟百韻』を残したのが「宗祇」、俳諧連歌の撰集『犬筑波集』を編んだのが「山崎宗鑑」です。"
+            },
+            {
+                category: "10. 御伽草子と小歌 (No.28)",
+                question: "室町時代の庶民文芸・歌謡に関する説明として、正しいものはどれか？",
+                correctAnswer: "庶民を対象とした絵入りの通俗的短編小説である御伽草子（『一寸法師』『物ぐさ太郎』など）が読まれ、当時の小歌を集めた『閑吟集』も編纂された。",
+                dummyAnswers: [
+                    "御伽草子は平安貴族の恋愛を描いた長編歴史物語であり、『大鏡』や『栄花物語』が代表作である。",
+                    "『閑吟集』は後白河法皇が院政期の今様を集めて編纂した歌謡集である。",
+                    "盆踊りは室町時代には幕府によって全面的に禁止され、都市の町衆のあいだで念仏踊りや風流が流行することはなかった。"
+                ],
+                explanation: "『一寸法師』『物ぐさ太郎』『浦島太郎』などの絵入り短編小説が「御伽草子」、室町時代の人々に愛唱された小歌を集めた歌謡集が『閑吟集（かんぎんしゅう）』です（後白河法皇が編んだのは『梁塵秘抄』）。"
+            },
+            {
+                category: "11. 能（猿楽能）と狂言 (No.28)",
+                question: "室町時代に大成された芸能である「能」と「狂言」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "世阿弥が著した『風姿花伝』は父・観阿弥の死後に子の元能が書き留めた談話録であり、『申楽談儀』は日本最古の演劇論である。",
+                dummyAnswers: [
+                    "大和猿楽の結崎座（のち観世座）出身の観阿弥・世阿弥父子は、足利義満の保護を受け、田楽などの要素を取り入れて幽玄を旨とする猿楽能を大成した。",
+                    "大和猿楽四座とは、観世座（結崎座）・宝生座（外山座）・金春座（円満井座）・金剛座（坂戸座）のことである。",
+                    "能の合間に演じられる対話劇である狂言は、庶民の日常や大名・僧侶への風刺を滑稽に描いた。"
+                ],
+                explanation: "世阿弥が父・観阿弥の教えをもとに著した日本最古の演劇論が『風姿花伝（花伝書）』で、最高の能楽論が『花鏡』、世阿弥の芸談を子の元能（もとよし）が筆録したものが『申楽談儀』です。"
+            },
+            {
+                category: "12. 茶道（茶の湯）と立花の発展 (No.28)",
+                question: "茶道（茶の湯）と立花（いけばな）の歴史的展開に関する説明として、誤っているものはどれか？",
+                correctAnswer: "鎌倉時代に栄西が『喫茶養生記』を著して茶を広め、南北朝期には高級な唐物茶器のみを用いる「わび茶」が庶民のあいだで完成した。",
+                dummyAnswers: [
+                    "南北朝期には茶の産地を飲み当てる賭け事である「闘茶（とうちゃ）」や「茶寄合」が流行した。",
+                    "東山文化の時期に奈良の村田珠光が禅の精神を取り入れた「わび茶」を始め、堺の豪商・武野紹鷗が茶の湯の基本を確立し、千利休が桃山文化で大成した。",
+                    "花を花瓶に立てる「立花（たてばな）」は、京都六角堂の池坊専慶から専応・専好へと受け継がれて大成した。"
+                ],
+                explanation: "南北朝期に流行したのは豪華な唐物茶器を飾り茶の銘柄を飲み当てる「闘茶」です。簡素な草庵で精神性を重んじる「わび茶」は、東山文化の村田珠光から始まり、武野紹鷗を経て千利休が大成しました。"
+            },
+            {
+                category: "13. 戦国期の地方文化普及の背景 (No.28)",
+                question: "戦国時代に京都の貴族文化や禅宗文化が地方へ広く普及した背景として、最も不適切なものはどれか？",
+                correctAnswer: "戦国大名が京都の公家や僧侶の領国への立ち入りを厳しく禁止し、鎖国的な文化統制を行ったため。",
+                dummyAnswers: [
+                    "守護大名やその家臣たちが在京経験を通じて京都の文化を身につけ、領国に持ち帰ったため。",
+                    "戦国大名が城下町を形成して経済力を蓄え、京都から文化人を招き入れる地盤が整ったため。",
+                    "応仁の乱による京都の荒廃を避けて多くの公家・僧侶が地方大名のもとに疎開したほか、宗祇らの連歌師が各地を遍歴したため。"
+                ],
+                explanation: "戦国時代には応仁の乱で京都から地方へ疎開した公家・僧侶や各地を旅する連歌師を、経済力をつけた戦国大名が城下町に招いて保護したことで「小京都」と呼ばれる地方文化が花開きました。"
+            },
+            {
+                category: "14. 戦国大名の文化事業（大内氏・上杉氏など） (No.28)",
+                question: "戦国大名による地方の文化事業に関する説明として、誤っているものはどれか？",
+                correctAnswer: "周防の大内氏は明との勘合貿易を拒否したため財政が窮乏したが、城下町の山口に雪舟や宗祇を招いた。",
+                dummyAnswers: [
+                    "周防の大内氏は対明貿易による富強を背景に城下町山口（「西の京」）を繁栄させ、雪舟や宗祇を招いたほか、大内義弘らが仏典などを出版する「大内版」を刊行した。",
+                    "肥後の菊池氏は禅僧の桂庵玄樹を招いて城下の隈府に孔子廟を建て、薩摩の島津氏も桂庵玄樹を招いて朱子学の「薩南学派」の祖とした。",
+                    "土佐の吉良氏は南村梅軒を招いて「海南学派」の祖とし、関東管領の上杉憲実は1439年に下野国の足利学校を再興した。"
+                ],
+                explanation: "周防の大内氏は博多商人と結んで日明貿易（勘合貿易）で莫大な利益を上げ、その経済力を背景に「西の京」山口で華やかな大内文化（雪舟・宗祇の招聘や大内版の刊行など）を築きました。"
+            },
+            {
+                category: "15. 初等教育と出版（往来物・節用集） (No.28)",
+                question: "室町時代〜戦国期の出版・教育に関する説明として、正しいものはどれか？",
+                correctAnswer: "寺院などで庶民や武士の子弟に読み書きを教える初等教育が行われ、手紙の文例集である『庭訓往来』や国語辞典である『節用集』が普及した。",
+                dummyAnswers: [
+                    "『庭訓往来』は五山の禅僧が著した漢詩集であり、幕府の外交文書の模範としてのみ用いられた。",
+                    "『節用集』は一条兼良が源氏物語の注釈のために著した物語評論書である。",
+                    "室町時代の出版物はすべて木活字を用いたキリシタン版であり、五山版や大内版は存在しない。"
+                ],
+                explanation: "南北朝〜室町期には寺院が初等教育の場となり、手紙の模範文例集である『庭訓往来（ていきんおうらい）』や『御成敗式目』などが教科書として使われました。また室町後期には饅頭屋宗二が国語辞典『節用集』を刊行し広く普及しました。"
+            },
+            {
+                category: "16. 一条兼良の著作 (No.28)",
+                question: "室町時代中期に活躍した公家・関白の一条兼良（いちじょうかねよし）の著作と内容の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "『申楽談儀』 ― 観阿弥・世阿弥の能楽の芸談をまとめた書",
+                dummyAnswers: [
+                    "『公事根源』 ― 朝廷の年中行事や儀式について解説した有職故実書",
+                    "『樵談治要（しょうだんちよう）』 ― 日野富子の依頼により、9代将軍足利義尚のために書いた政治上の意見書",
+                    "『花鳥余情』 ― 『源氏物語』に関する注釈・研究書"
+                ],
+                explanation: "一条兼良は室町時代随一の博学な公家で、有職故実書『公事根源』、足利義尚への政治意見書『樵談治要』、源氏物語研究書『花鳥余情』などを著しました。『申楽談儀』は世阿弥の芸談を子の元能が筆録したものです。"
+            },
+            {
+                category: "17. 絵画作品と作者の組み合わせ (No.28)",
+                question: "次の室町時代の絵画作品と作者の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "『瓢鮎図（ひょうねんず）』 ― 狩野元信",
+                dummyAnswers: [
+                    "『瓢鮎図（ひょうねんず）』 ― 如拙（妙心寺退蔵院蔵）",
+                    "『四季山水図巻』『天橋立図』 ― 雪舟",
+                    "『大仙院花鳥図』 ― 狩野元信（大徳寺大仙院の襖絵）"
+                ],
+                explanation: "「なまずをひょうたんで押さえる」禅の公案を描いた『瓢鮎図』は、北山文化期に活躍した如拙（じょせつ）の代表作です。狩野元信は大徳寺大仙院の襖絵『大仙院花鳥図』などで狩野派の画風を確立しました。"
+            },
+            {
+                category: "18. 歴史書・軍記物語の一覧確認 (No.28)",
+                question: "南北朝〜室町期の歴史書・軍記物語・歴史物語に関する説明として、誤っているものはどれか？",
+                correctAnswer: "『増鏡』は四鏡の最初に成立した歴史物語で、文徳天皇から後一条天皇までの摂関政治の全盛期を描いている。",
+                dummyAnswers: [
+                    "『増鏡』は四鏡の最後に成立した歴史物語で、後鳥羽上皇の即位から建武の新政の発足（後醍醐天皇の隠岐脱出・還京）までの鎌倉時代を描いている。",
+                    "『太平記』は南北朝期最大の軍記物語で、後醍醐天皇の討幕計画から室町初期の動乱を描き、近世には「太平記読み」も現れた。",
+                    "『神皇正統記』は後村上天皇の即位後まもなく、北畠親房が常陸の小田城で執筆した中世を代表する史論書である。"
+                ],
+                explanation: "文徳天皇〜後一条天皇までを描いた四鏡の最初の作品は院政期に成立した『大鏡』です。室町初期に成立した四鏡の最後『増鏡』は、後鳥羽上皇〜後醍醐天皇の時代を扱っています。"
+            },
+            {
+                category: "19. 禅宗寺院の制度・役職 (No.28)",
+                question: "室町幕府が臨済宗の官寺を統制するために設けた制度・役職に関する説明として、正しいものはどれか？",
+                correctAnswer: "京都五山のうち南禅寺を「五山之上（別格）」とし、天龍寺・相国寺・建仁寺・東福寺・万寿寺を京都五山に定めた。",
+                dummyAnswers: [
+                    "鎌倉五山の筆頭は建仁寺であり、京都五山の筆頭は建長寺である。",
+                    "五山・十刹の制は後醍醐天皇が建武の新政において制定し、足利義満が廃止した。",
+                    "蔭涼軒主は一休宗純が初代を務め、浄土真宗の門徒を統制する役職であった。"
+                ],
+                explanation: "足利義満の時代に整備された五山・十刹の制では、南禅寺を別格の「五山之上」に置き、京都五山（①天龍寺・②相国寺・③建仁寺・④東福寺・⑤万寿寺）と鎌倉五山（①建長寺・②円覚寺・③寿福寺・④浄智寺・⑤浄妙寺）が定められました。"
+            },
+            {
+                category: "20. プリントNo.28 総合確認問題 (No.28)",
+                question: "室町文化・戦国期の文化の全体的な特色をまとめた記述として、最も適切なものはどれか？",
+                correctAnswer: "武家文化が主流となって公家文化や禅宗・明の文化を融合させ、能・狂言・茶道・立花・連歌・書院造・枯山水など今日につながる日本的文化が成立するとともに、庶民や地方へ広く普及した。",
+                dummyAnswers: [
+                    "禅宗の衰退にともない水墨画や五山文学は消滅し、奈良時代の天平文化をそのまま模倣した貴族限定の文化へと逆行した。",
+                    "浄土真宗や日蓮宗の布教は幕府によって完全に阻止されたため、農民や町衆のあいだに信仰や芸能が広まることはなかった。",
+                    "戦国時代には戦乱のためすべての文化活動が停止し、地方大名が文化人を保護したり学校を再興したりする動きは一切みられなかった。"
+                ],
+                explanation: "室町〜戦国期は、公武・禅宗・大陸文化の融合から現代の日本文化の原型（能・狂言・茶道・いけばな・和室〔書院造〕・日本庭園〔枯山水〕・おとぎ話など）が生まれ、町衆や地方大名を通じて全国・庶民へ広がった画期的な時代です。"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-indigo-800 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-800 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：室町文化・戦国期の文化 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！五山十刹・林下・蓮如・唯一神道から、南北朝・北山・東山・戦国期の文化（建築・絵画・連歌・能狂言・茶道・地方文化）まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-800 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！北山文化と東山文化の違いや、戦国期の地方文化・出版・教育までしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント28要点まとめ」ボタンから、作品と作者の組み合わせや戦国大名の文化事業を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.28をもう一度チェック！①室町時代の宗教、②南北朝・北山・東山文化、③戦国期の地方文化の3ブロックに分けて整理しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
